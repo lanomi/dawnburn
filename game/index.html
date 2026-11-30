@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAWNBURN — the sun is the enemy</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<canvas id="world" aria-label="DAWNBURN: a voxel world where daylight burns, night is safe and glowing shards rise from the ground"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="panel" id="clockPanel">
+    <div class="row"><span class="label">DAY</span><span id="dayNum">1</span></div>
+    <div class="row"><span class="label">SUN</span><span id="clock">06:00</span></div>
+    <div class="phase" id="phase">DAWN</div>
+  </div>
+
+  <div class="panel right" id="shardPanel">
+    <div class="label">MOONSHARDS</div>
+    <div id="shardCount">0 <span class="of">/ 12</span></div>
+    <div id="shardDots"></div>
+    <div class="rule"></div>
+    <div class="label">SCORE</div>
+    <div id="score">0</div>
+  </div>
+
+  <div class="panel" id="healthPanel">
+    <div class="label">HEALTH</div>
+    <div class="bar"><div id="healthFill"></div></div>
+    <div class="exposure" id="exposure">BURNING</div>
+  </div>
+
+  <div id="hotbar">
+    <div class="slot" data-slot="0"><span class="key">1</span><i class="swatch" data-block="1"></i><span class="name">GRASS</span></div>
+    <div class="slot" data-slot="1"><span class="key">2</span><i class="swatch" data-block="2"></i><span class="name">DIRT</span></div>
+    <div class="slot" data-slot="2"><span class="key">3</span><i class="swatch" data-block="3"></i><span class="name">STONE</span></div>
+    <div class="slot" data-slot="3"><span class="key">4</span><i class="swatch" data-block="4"></i><span class="name">WOOD</span></div>
+    <div class="slot" data-slot="4"><span class="key">5</span><i class="swatch" data-block="5"></i><span class="name">LEAVES</span></div>
+    <div class="slot" data-slot="5"><span class="key">6</span><i class="swatch" data-block="6"></i><span class="name">GLASS</span></div>
+  </div>
+
+  <div id="crosshair"></div>
+  <div id="alert" class="hidden">DAWN IN <span id="alertTime">10</span>s — FIND SHADE</div>
+  <div id="toast" class="hidden"></div>
+</div>
+
+<div id="title" class="screen">
+  <div class="veil"></div>
+  <div class="sheet">
+    <p class="kicker">THE SUN IS NOT YOUR FRIEND</p>
+    <h1>DAWN<span>BURN</span></h1>
+    <p class="blurb">Inverted daylight. Sunlight sears you; the night is the safe hour.
+      Gather twelve glowing moonshards before the dawn takes what is left of you.</p>
+    <ul class="keys">
+      <li><b>WASD</b> move</li>
+      <li><b>SPACE</b> jump</li>
+      <li><b>MOUSE</b> look</li>
+      <li><b>LMB</b> break block</li>
+      <li><b>RMB</b> place block</li>
+      <li><b>1-6</b> pick block</li>
+    </ul>
+    <button id="startBtn" type="button">START THE RUN</button>
+    <p class="foot">Build a roof before sunrise. Shade slows the burn; a sealed shelter stops it.</p>
+  </div>
+</div>
+
+<div id="end" class="screen hidden">
+  <div class="veil"></div>
+  <div class="sheet">
+    <p class="kicker" id="endKicker">THE RUN ENDS</p>
+    <h1 id="endTitle">ASHES</h1>
+    <p class="blurb" id="endReason">The daylight took the last of your health.</p>
+    <div class="tally">
+      <div><span>MOONSHARDS</span><b id="endShards">0</b></div>
+      <div><span>NIGHTS SURVIVED</span><b id="endNights">0</b></div>
+      <div class="total"><span>FINAL SCORE</span><b id="endScore">0</b></div>
+    </div>
+    <button id="againBtn" type="button">RUN AGAIN</button>
+  </div>
+</div>
+
+<div id="pause" class="screen hidden">
+  <div class="veil"></div>
+  <div class="sheet slim">
+    <h1>PAUSED</h1>
+    <p class="blurb">Click to take back the mouse.</p>
+    <button id="resumeBtn" type="button">RETURN</button>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

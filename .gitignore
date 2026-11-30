@@ -1,0 +1,6 @@
+# Local hand-in output (`mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts`): regenerated on every run.
+out/
+
+# Editor and OS noise.
+.DS_Store
+*.swp
